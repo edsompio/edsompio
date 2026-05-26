@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OldCab Barangay Help | Barangay Old Cabalan, Olongapo City</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ===================================================
+     AUTH GATE (VISIBLE BY DEFAULT)
+     =================================================== -->
+<div id="authGate" class="show">
+  <div class="auth-left-panel">
+    <div class="auth-left-inner">
+      <div class="auth-logo-wrap">
+        <img src="495600116_2387221284991355_4110083759739485853_n.jpg" alt="Barangay Old Cabalan Seal">
+      </div>
+      <h1 class="auth-site-name">OldCab Barangay Help</h1>
+      <p class="auth-site-tagline">Barangay Old Cabalan, Olongapo City</p>
+      <div class="auth-site-desc">
+        <p>Your official online gateway for barangay document requests and community services.</p>
+        <ul class="auth-feature-list">
+          <li><i class="fas fa-check-circle"></i> Request clearances & certificates online</li>
+          <li><i class="fas fa-check-circle"></i> Track your request status in real time</li>
+          <li><i class="fas fa-check-circle"></i> Receive announcements & community updates</li>
+          <li><i class="fas fa-check-circle"></i> Emergency SOS alert system</li>
+        </ul>
+      </div>
+      <div class="auth-left-footer">
+        <span>© 2025 Barangay Old Cabalan</span>
+        <span>•</span>
+        <span>Data Privacy Act of 2012</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="auth-right-panel">
+    <div class="auth-right-inner">
+      <div class="auth-card">
+        <div class="auth-tabs" role="tablist">
+          <button class="auth-tab active" id="tabLogin" onclick="switchTab('login')"><i class="fas fa-sign-in-alt"></i> Sign In</button>
+          <button class="auth-tab" id="tabRegister" onclick="switchTab('register')"><i class="fas fa-user-plus"></i> Sign Up</button>
+        </div>
+
+        <!-- LOGIN PANEL -->
+        <div class="auth-panel active" id="panelLogin">
+          <div class="auth-global-error" id="loginError"><i class="fas fa-exclamation-circle"></i><span id="loginErrorMsg"></span></div>
+          <div class="auth-success-bar" id="loginSuccess"><i class="fas fa-check-circle"></i><span id="loginSuccessMsg"></span></div>
+          <div class="auth-form-group">
+            <label class="auth-label" for="loginEmail">Email Address</label>
+            <div class="auth-input-wrap"><i class="fas fa-envelope field-icon"></i><input type="email" id="loginEmail" class="auth-input no-toggle" placeholder="yourname@gmail.com"></div>
+            <div class="auth-error" id="errLoginEmail"><i class="fas fa-exclamation-circle"></i><span>Valid email is required.</span></div>
+          </div>
+          <div class="auth-form-group">
+            <label class="auth-label" for="loginPassword">Password</label>
+            <div class="auth-input-wrap"><i class="fas fa-lock field-icon"></i><input type="password" id="loginPassword" class="auth-input" placeholder="Enter your password"><button class="pw-toggle" type="button" data-target="loginPassword"><i class="fas fa-eye"></i></button></div>
+            <div class="auth-error" id="errLoginPass"><i class="fas fa-exclamation-circle"></i><span>Password is required.</span></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:18px;">
+            <label class="auth-remember"><input type="checkbox"> Remember me</label>
+            <a href="#" class="auth-forgot" id="forgotPasswordLink">Forgot password?</a>
+          </div>
+          <div class="forgot-info" id="forgotInfo"><i class="fas fa-envelope"></i><span>Reset link sent to <strong id="forgotInfoEmail"></strong></span></div>
+          <button class="auth-submit" id="loginBtn" onclick="doLogin()"><span class="spinner" id="loginSpinner"></span><span id="loginBtnText"><i class="fas fa-sign-in-alt"></i> Sign In</span></button>
+          <div class="auth-divider">or</div>
+          <div style="text-align:center;font-size:14px;">Don't have an account? <a href="#" style="color:var(--primary);font-weight:700;" onclick="switchTab('register');return false;">Sign up here</a></div>
+        </div>
+
+        <!-- REGISTER PANEL -->
+        <div class="auth-panel" id="panelRegister">
+          <div class="auth-global-error" id="registerError"><i class="fas fa-exclamation-circle"></i><span id="registerErrorMsg"></span></div>
+          <div class="auth-success-bar" id="registerSuccess"><i class="fas fa-check-circle"></i> Account created! You can now sign in.</div>
+          <div class="auth-row">
+            <div class="auth-form-group"><label class="auth-label" for="regFirstName">First Name</label><div class="auth-input-wrap"><i class="fas fa-user field-icon"></i><input type="text" id="regFirstName" class="auth-input no-toggle" placeholder="Juan"></div><div class="auth-error" id="errRegFirst"><span>Required.</span></div></div>
+            <div class="auth-form-group"><label class="auth-label" for="regLastName">Last Name</label><div class="auth-input-wrap"><i class="fas fa-user field-icon"></i><input type="text" id="regLastName" class="auth-input no-toggle" placeholder="Dela Cruz"></div><div class="auth-error" id="errRegLast"><span>Required.</span></div></div>
+          </div>
+          <div class="auth-form-group"><label class="auth-label" for="regEmail">Email Address</label><div class="auth-input-wrap"><i class="fas fa-envelope field-icon"></i><input type="email" id="regEmail" class="auth-input no-toggle" placeholder="name@gmail.com"></div><div class="auth-error" id="errRegEmail"><span>Only @gmail.com, @yahoo.com, or @outlook.com allowed.</span></div></div>
+          <div class="auth-form-group"><label class="auth-label" for="regPhone">Mobile Number</label><div class="auth-input-wrap"><i class="fas fa-phone field-icon"></i><input type="tel" id="regPhone" class="auth-input no-toggle" placeholder="09XXXXXXXXX"></div><div class="auth-error" id="errRegPhone"><span>Required. Must start with 09 (11 digits).</span></div></div>
+          <div class="auth-form-group"><label class="auth-label" for="regPurok">Purok (1–13)</label><div class="auth-input-wrap"><i class="fas fa-map-marker-alt field-icon"></i><select id="regPurok" class="auth-select"><option value="">— Select your Purok —</option></select></div><div class="auth-error" id="errRegPurok"><span>Please select your Purok.</span></div></div>
+          <div class="auth-form-group"><label class="auth-label" for="regPassword">Password</label><div class="auth-input-wrap"><i class="fas fa-lock field-icon"></i><input type="password" id="regPassword" class="auth-input" placeholder="Create a strong password"><button class="pw-toggle" type="button" data-target="regPassword"><i class="fas fa-eye"></i></button></div><div class="auth-error" id="errRegPass"><span>Password must be at least 8 characters.</span></div><div class="password-strength"><div class="strength-bar"><div class="strength-fill" id="strengthFill"></div></div><div class="strength-label" id="strengthLabel">Enter a password</div></div></div>
+          <div class="auth-form-group"><label class="auth-label" for="regPasswordConfirm">Confirm Password</label><div class="auth-input-wrap"><i class="fas fa-lock field-icon"></i><input type="password" id="regPasswordConfirm" class="auth-input" placeholder="Repeat your password"><button class="pw-toggle" type="button" data-target="regPasswordConfirm"><i class="fas fa-eye"></i></button></div><div class="auth-error" id="errRegPassConfirm"><span>Passwords do not match.</span></div></div>
+          <button class="auth-submit" id="registerBtn" onclick="doRegister()"><span class="spinner" id="registerSpinner"></span><span id="registerBtnText"><i class="fas fa-user-plus"></i> Create Account</span></button>
+          <p class="auth-terms">By signing up you agree to our <a href="#" onclick="openLegalModal('terms');return false;">Terms of Use</a> and <a href="#" onclick="openLegalModal('privacy');return false;">Privacy Policy</a>.</p>
+          <div class="auth-divider">or</div>
+          <div style="text-align:center;font-size:14px;">Already have an account? <a href="#" style="color:var(--primary);font-weight:700;" onclick="switchTab('login');return false;">Sign in here</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================================================
+     APP SHELL (logged in)
+     =================================================== -->
+<div id="appShell" style="display:none;">
+
+  <nav>
+    <div class="nav-inner">
+      <a href="#home" class="nav-brand"><img src="495600116_2387221284991355_4110083759739485853_n.jpg" alt="Seal" style="width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,0.4);"><div class="brand-text">OldCab Barangay Help<span>Barangay Old Cabalan, Olongapo City</span></div></a>
+      <ul class="nav-links"><li><a href="#home" class="active"><i class="fas fa-home"></i> Home</a></li><li><a href="#requests"><i class="fas fa-file-alt"></i> My Requests</a></li><li><a href="#announcements"><i class="fas fa-bullhorn"></i> Announcements</a></li><li><a href="#contact"><i class="fas fa-address-book"></i> Contact</a></li></ul>
+      <div class="nav-right">
+        <button class="dark-toggle" id="darkToggle">🌙</button>
+        <div style="position:relative;"><button class="nav-user-pill" id="userPill" onclick="toggleUserDropdown()"><div class="nav-user-avatar" id="navAvatar">JD</div><span id="navUserName">Loading…</span><i class="fas fa-chevron-down"></i></button>
+          <div class="user-dropdown" id="userDropdown"><div class="user-dropdown-header"><div class="ud-name" id="dropdownName"></div><div class="ud-email" id="dropdownEmail"></div></div><button class="user-dropdown-item" onclick="openProfileModal()"><i class="fas fa-user-circle"></i> My Profile</button><button class="user-dropdown-item" onclick="openChangePasswordModal()"><i class="fas fa-key"></i> Change Password</button><button class="user-dropdown-item danger" onclick="clearMyData()"><i class="fas fa-trash-alt"></i> Clear My Data (This Device)</button><button class="user-dropdown-item danger" onclick="doLogout()"><i class="fas fa-sign-out-alt"></i> Sign Out</button></div>
+        </div>
+        <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu"><a href="#home"><i class="fas fa-home"></i> Home</a><a href="#requests"><i class="fas fa-file-alt"></i> My Requests</a><a href="#announcements"><i class="fas fa-bullhorn"></i> Announcements</a><a href="#contact"><i class="fas fa-address-book"></i> Contact</a><a href="#" onclick="doLogout();return false;"><i class="fas fa-sign-out-alt"></i> Sign Out</a></div>
+  </nav>
+
+  <section class="hero" id="home">
+    <div class="hero-inner">
+      <div class="hero-text"><h1>Welcome, <span id="heroName">Resident</span>!</h1><p>Your online gateway for document requests and barangay services.</p><div class="hero-mission"><i class="fas fa-quote-left"></i> "Serving our community with integrity, compassion, and excellence — Hon. Jong Alba, Barangay Captain"</div></div>
+      <div class="hero-clock-card"><div id="live-clock">--:--:--</div><div id="live-date">Loading…</div><div class="online-badge">System Online</div></div>
+    </div>
+  </section>
+
+  <main>
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-icon">📋</div><div class="stat-info"><p>Total Requests</p><div class="stat-num" id="stat-total">0</div></div></div>
+      <div class="stat-card"><div class="stat-icon">✅</div><div class="stat-info"><p>Completed</p><div class="stat-num" id="stat-completed">0</div></div></div>
+      <div class="stat-card"><div class="stat-icon">⏳</div><div class="stat-info"><p>Pending</p><div class="stat-num" id="stat-pending">0</div></div></div>
+      <div class="stat-card"><div class="stat-icon">🏪</div><div class="stat-info"><p>Ready for Pickup</p><div class="stat-num" id="stat-ready">0</div></div></div>
+    </div>
+
+    <section style="margin-bottom:32px;">
+      <h2 class="section-title"><i class="fas fa-bolt"></i> Request a Certificate</h2>
+      <div class="actions-grid" style="grid-template-columns: repeat(3,1fr);">
+        <button class="action-btn" onclick="openCertForm('clearance')"><div class="action-icon">📄</div><div class="action-label">Barangay Clearance</div></button>
+        <button class="action-btn" onclick="openCertForm('residency')"><div class="action-icon">🏠</div><div class="action-label">Certificate of Residency</div></button>
+        <button class="action-btn" onclick="openCertForm('indigency')"><div class="action-icon">📋</div><div class="action-label">Certificate of Indigency</div></button>
+        <button class="action-btn" onclick="openCertForm('goodmoral')"><div class="action-icon">⭐</div><div class="action-label">Good Moral Character</div></button>
+        <button class="action-btn" onclick="openCertForm('business')"><div class="action-icon">🏪</div><div class="action-label">Business Clearance</div></button>
+        <button class="action-btn" onclick="openCertForm('noobjection')"><div class="action-icon">✅</div><div class="action-label">Certificate of No Objection</div></button>
+      </div>
+    </section>
+
+    <div class="two-col" id="requests">
+      <div><div class="card"><div class="card-header"><h2 class="section-title" style="margin:0;"><i class="fas fa-history"></i> My Recent Requests</h2><button class="clear-btn" onclick="confirmClearAll()"><i class="fas fa-trash"></i> Clear All</button></div><div class="card-body" style="padding:0;"><table class="request-table"><thead><tr><th>Request ID</th><th>Type</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead><tbody id="requestTableBody"></tbody></table><div class="mobile-requests" id="mobileRequestCards"></div></div><div style="padding:14px 22px;"><button class="view-all-btn" onclick="showAllRequests()">View All Requests <i class="fas fa-arrow-right"></i></button></div></div></div>
+      <div id="announcements"><div class="card"><div class="card-header"><h2 class="section-title" style="margin:0;"><i class="fas fa-bullhorn"></i> Announcements</h2><span style="background:var(--primary-light);color:var(--primary);padding:3px 10px;border-radius:20px;">3 New</span></div><div class="card-body"><div class="announcement-item"><div class="ann-icon">📢</div><div><div class="ann-title">Garbage Collection Schedule Change</div><div class="ann-meta">Tomorrow · 7:00 AM</div><a href="#" class="ann-link" onclick="readMore(event,'Garbage Collection','Garbage collection rescheduled.');">Read More →</a></div></div><div class="announcement-item"><div class="ann-icon">🏥</div><div><div class="ann-title">Free Medical Checkup</div><div class="ann-meta">Saturday · 9:00 AM</div><a href="#" class="ann-link" onclick="readMore(event,'Free Medical Checkup','Free checkup at Barangay Hall.');">Read More →</a></div></div><div class="announcement-item"><div class="ann-icon">🗣️</div><div><div class="ann-title">Barangay Assembly</div><div class="ann-meta">Sunday · 3:00 PM</div><a href="#" class="ann-link" onclick="readMore(event,'Barangay Assembly','Monthly assembly at Covered Court.');">Read More →</a></div></div></div></div></div>
+    </div>
+
+    <section class="tracker-section" id="trackerSection">
+      <h2><i class="fas fa-search"></i> Track Your Request</h2>
+      <p>Enter your Request ID to check status.</p>
+      <div class="tracker-input-row"><input type="text" class="tracker-input" id="trackerId" placeholder="OLD-20260426-0001"><button class="btn-track" onclick="trackRequest()"><i class="fas fa-search"></i> Track</button></div>
+      <div class="tracker-error" id="trackerError">Request ID not found.</div>
+      <div class="tracker-result" id="trackerResult"><div class="result-card"><h3>Request Details</h3><div class="result-grid" id="trackerResultGrid"></div></div></div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="card-header" style="background:linear-gradient(135deg,var(--primary-dark),var(--primary));color:white;"><h2 style="font-size:20px;"><i class="fas fa-address-book"></i> Contact &amp; Emergency</h2></div>
+      <div class="contact-grid">
+        <div class="contact-info"><div class="emergency-highlight"><div><div>Emergency Hotline</div><div class="e-num">911</div></div><div><div>24/7 Emergency Services</div><p>Police · Fire · Medical</p></div></div><div class="contact-item"><i class="fas fa-phone"></i><div><strong>Barangay Hall</strong><p>(047) 222-1234</p></div></div><div class="contact-item"><i class="fas fa-user-tie"></i><div><strong>Barangay Captain</strong><p>Hon. Jong Alba</p></div></div><div class="contact-item"><i class="fas fa-clock"></i><div><strong>Office Hours</strong><p>Monday–Friday · 8:00 AM – 5:00 PM</p></div></div><div class="contact-item"><i class="fas fa-map-marker-alt"></i><div><strong>Location</strong><p>Purok 11 Barangay Old Cabalan, Olongapo City, Zambales</p></div></div></div>
+        <div class="contact-map"><i class="fas fa-map-marked-alt"></i><div>Barangay Old Cabalan</div><div>Olongapo City, Zambales</div><button onclick="window.open('https://maps.google.com?q=Barangay+Old+Cabalan+Olongapo+City','_blank')" style="background:var(--primary);color:white;border:none;border-radius:8px;padding:10px 20px;cursor:pointer;"><i class="fas fa-directions"></i> Get Directions</button></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>Barangay Old Cabalan</strong> — Purok 11 Barangay Old Cabalan, Olongapo City, Zambales<br>
+    <div class="footer-copy">© 2025 Barangay Old Cabalan. All rights reserved.</div>
+  </footer>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ===================================================
+     CERTIFICATE MODAL (COMPLETE FORM)
+     =================================================== -->
+<div class="modal-overlay" id="certModal">
+  <div class="modal" style="max-width: 680px;">
+    <div class="modal-header"><h2 id="certModalTitle">Request Certificate</h2><button class="modal-close" onclick="closeCertModal()">✕</button></div>
+    <div class="modal-body" style="max-height: 70vh; overflow-y: auto;">
+      <form id="certForm">
+        <input type="hidden" id="certType">
+        <div class="form-section-title"><i class="fas fa-user"></i> Personal Information</div>
+        <div class="form-row">
+          <div class="form-group"><label>First Name <span class="req">*</span></label><input type="text" id="certFirst" class="form-control"></div>
+          <div class="form-group"><label>Middle Name</label><input type="text" id="certMiddle" class="form-control"></div>
+          <div class="form-group"><label>Last Name <span class="req">*</span></label><input type="text" id="certLast" class="form-control"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Birthday <span class="req">*</span></label><input type="date" id="certBirthday" class="form-control"></div>
+          <div class="form-group"><label>Gender <span class="req">*</span></label><select id="certGender" class="form-control"><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select></div>
+          <div class="form-group"><label>Civil Status <span class="req">*</span></label><select id="certCivil" class="form-control"><option value="">Select</option><option>Single</option><option>Married</option><option>Widowed</option><option>Separated</option></select></div>
+        </div>
+        <div class="form-section-title"><i class="fas fa-phone"></i> Contact</div>
+        <div class="form-row">
+          <div class="form-group"><label>Mobile Number <span class="req">*</span></label><input type="tel" id="certMobile" class="form-control" placeholder="09XXXXXXXXX"></div>
+          <div class="form-group"><label>Email <span class="req">*</span></label><input type="email" id="certEmail" class="form-control" placeholder="name@gmail.com"></div>
+        </div>
+        <div class="form-section-title"><i class="fas fa-map-marker-alt"></i> Complete Address</div>
+        <div class="form-group"><label>Barangay</label><input type="text" value="Old Cabalan" class="form-control" readonly disabled></div>
+        <div class="form-row">
+          <div class="form-group"><label>City</label><input type="text" value="Olongapo City" class="form-control" readonly disabled></div>
+          <div class="form-group"><label>Province</label><input type="text" value="Zambales" class="form-control" readonly disabled></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Purok / Street / Subdivision <span class="req">*</span></label><input type="text" id="certPurok" class="form-control"></div>
+          <div class="form-group"><label>House No. / Lot No. <span class="req">*</span></label><input type="text" id="certHouseNo" class="form-control"></div>
+        </div>
+        <div class="form-section-title"><i class="fas fa-id-card"></i> Government ID</div>
+        <div class="form-row">
+          <div class="form-group"><label>ID Type <span class="req">*</span></label><select id="certIdType" class="form-control"><option value="">Select</option><option>UMID</option><option>Passport</option><option>Driver's License</option><option>Postal ID</option><option>PhilHealth</option><option>None</option></select></div>
+          <div class="form-group"><label>ID Number</label><input type="text" id="certIdNumber" class="form-control" placeholder="Required if ID not 'None'"></div>
+        </div>
+        <div class="form-section-title"><i class="fas fa-question-circle"></i> Purpose</div>
+        <div class="form-group"><label>Purpose <span class="req">*</span></label><textarea id="certPurpose" class="form-control" rows="2"></textarea></div>
+        <div id="certExtraFields"></div>
+        <div class="form-section-title"><i class="fas fa-signature"></i> Certification</div>
+        <div class="cert-check"><input type="checkbox" id="certSignature"><label for="certSignature">I certify that all information provided is true and correct. <span class="req">*</span></label></div>
+        <div class="form-error" id="certFormError"></div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-clear-form" onclick="clearCertForm()">Clear Form</button>
+      <button class="btn-cancel" onclick="closeCertModal()">Cancel</button>
+      <button class="btn-submit" onclick="submitCertRequest()" id="certSubmitBtn">Submit Request</button>
+    </div>
+  </div>
+</div>
+
+<!-- OTHER MODALS (keep your existing ones) -->
+<div class="modal-overlay" id="detailModal"><div class="modal"><div class="modal-header"><h2 id="detailTitle">Request Details</h2><button class="modal-close" onclick="closeOverlay('detailModal')">✕</button></div><div class="modal-body" id="detailModalBody"></div><div class="modal-footer"><button class="btn-cancel" onclick="closeOverlay('detailModal')">Close</button></div></div></div>
+<div class="modal-overlay" id="profileModal"><div class="modal"><div class="modal-header"><h2>My Profile</h2><button class="modal-close" onclick="closeOverlay('profileModal')">✕</button></div><div class="modal-body" id="profileModalBody"></div><div class="modal-footer"><button class="btn-cancel" onclick="closeOverlay('profileModal')">Close</button></div></div></div>
+<div class="modal-overlay" id="changePwModal"><div class="modal"><div class="modal-header"><h2>Change Password</h2><button class="modal-close" onclick="closeOverlay('changePwModal')">✕</button></div><div class="modal-body"><div class="form-group"><label>Current Password</label><input type="password" id="cpCurrent" class="form-control"></div><div class="form-group"><label>New Password</label><input type="password" id="cpNew" class="form-control"></div><div class="form-group"><label>Confirm Password</label><input type="password" id="cpConfirm" class="form-control"></div><div class="auth-global-error" id="changePwError"><span id="changePwErrorMsg"></span></div></div><div class="modal-footer"><button class="btn-cancel" onclick="closeOverlay('changePwModal')">Cancel</button><button class="btn-submit" onclick="doChangePassword()">Save</button></div></div></div>
+<div class="modal-overlay" id="legalModal"><div class="modal" style="max-width:680px;"><div class="modal-header"><h2 id="legalModalTitle">Legal</h2><button class="modal-close" onclick="closeOverlay('legalModal')">✕</button></div><div class="modal-body" id="legalModalBody"></div><div class="modal-footer"><button class="btn-cancel" onclick="closeOverlay('legalModal')">Close</button></div></div></div>
+<div class="modal-overlay" id="annModal"><div class="modal"><div class="modal-header"><h2 id="annModalTitle">Announcement</h2><button class="modal-close" onclick="closeOverlay('annModal')">✕</button></div><div class="modal-body" id="annModalBody"></div><div class="modal-footer"><button class="btn-cancel" onclick="closeOverlay('annModal')">Close</button></div></div></div>
+
+<script src="script.js"></script>
+</body>
+</html>
